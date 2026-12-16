@@ -1,0 +1,246 @@
+/* Pasar Malam Lentera Danau — page frame, HUD chips and panel dressing. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #f7e7c3;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, #5b2a6e 0%, rgba(91, 42, 110, 0) 60%),
+    linear-gradient(180deg, #1b0f38 0%, #12082e 55%, #0b0620 100%);
+  display: flex;
+  justify-content: center;
+  padding: 14px 16px 18px;
+}
+
+#app { width: min(1280px, 100%); }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  letter-spacing: 0.4px;
+  color: #ffe9a8;
+  text-shadow: 0 2px 18px rgba(255, 170, 60, 0.45);
+  white-space: nowrap;
+}
+
+h1 .sub {
+  display: block;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: #ffb8d1;
+  margin-top: 2px;
+}
+
+#hud {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.chip {
+  background: rgba(255, 233, 168, 0.08);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  border-radius: 12px;
+  padding: 6px 14px 7px;
+  text-align: center;
+  min-width: 86px;
+}
+
+.chip .label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #ffb8d1;
+}
+
+.chip .value {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff7e0;
+}
+
+.chip.remain {
+  background: linear-gradient(160deg, #e63946, #a4133c);
+  border-color: #ffb8c6;
+  box-shadow: 0 4px 22px rgba(230, 57, 70, 0.45);
+}
+
+.chip.remain .label { color: #ffe3ea; }
+.chip.remain .value { font-size: 27px; }
+
+#time-wrap {
+  margin-top: 10px;
+  height: 12px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 209, 102, 0.3);
+  overflow: hidden;
+}
+
+#time-bar-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #2a9d8f, #ffd166);
+  transition: width 0.2s linear;
+}
+
+#time-bar-fill.warn { background: linear-gradient(90deg, #e76f51, #ffd166); }
+#time-bar-fill.danger { background: linear-gradient(90deg, #e63946, #ff8fab); }
+
+#message-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 9px 2px 10px;
+  min-height: 26px;
+}
+
+#message {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #fff3d6;
+}
+
+#hud-combo {
+  font-weight: 800;
+  color: #7ee8c7;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+#panels {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.panel-frame {
+  position: relative;
+  border-radius: 16px;
+  padding: 8px;
+  background: linear-gradient(165deg, #6d28a8, #2b1b4d 55%, #17102e);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 209, 102, 0.4);
+}
+
+.panel-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  cursor: crosshair;
+}
+
+.panel-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(18, 8, 46, 0.78);
+  border: 1px solid rgba(255, 209, 102, 0.55);
+  color: #ffe9a8;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 5, 28, 0.45);
+  border-radius: 16px;
+  z-index: 3;
+}
+
+#overlay[hidden] { display: none; }
+
+.overlay-card {
+  max-width: 460px;
+  text-align: center;
+  background: linear-gradient(170deg, #341a5e, #1d0f42);
+  border: 1px solid rgba(255, 209, 102, 0.55);
+  border-radius: 18px;
+  padding: 26px 32px 28px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+}
+
+.overlay-card h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, serif;
+  font-size: 31px;
+  color: #ffe9a8;
+}
+
+.overlay-card p {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #f3e5c8;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  color: #2b1b4d;
+  background: linear-gradient(180deg, #ffe9a8, #ffd166);
+  border: 1px solid #b97f16;
+  border-radius: 999px;
+  padding: 9px 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255, 190, 70, 0.35);
+}
+
+button:hover:not(:disabled) { filter: brightness(1.06); }
+button:disabled { opacity: 0.45; cursor: default; }
+
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+footer .controls {
+  margin: 0 auto 0 0;
+  font-size: 13.5px;
+  color: #cbb8ea;
+}
+
+footer .controls b { color: #ffe9a8; }
+
+footer button {
+  background: rgba(255, 233, 168, 0.1);
+  color: #ffe9a8;
+  border-color: rgba(255, 209, 102, 0.45);
+  box-shadow: none;
+  padding: 7px 16px;
+  font-size: 14px;
+}

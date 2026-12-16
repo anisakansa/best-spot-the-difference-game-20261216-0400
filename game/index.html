@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar Malam Lentera Danau — Cari Perbedaannya</title>
+<meta name="description" content="Game cari perbedaan di pasar malam tepi danau: dua gambar nyaris identik, tandai semua perbedaan sebelum lentera padam.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>🏮 Pasar Malam Lentera Danau
+      <span class="sub">Cari semua perbedaannya</span>
+    </h1>
+    <div id="hud">
+      <div class="chip"><span class="label">Level</span><span class="value" id="hud-level">Level 1</span></div>
+      <div class="chip"><span class="label">Skor</span><span class="value" id="hud-score">0</span></div>
+      <div class="chip"><span class="label">Waktu</span><span class="value" id="hud-time">2:30</span></div>
+      <div class="chip"><span class="label">Ketemu</span><span class="value" id="hud-found">0 / 5</span></div>
+      <div class="chip remain"><span class="label">Sisa perbedaan</span><span class="value" id="hud-remain">5</span></div>
+    </div>
+  </header>
+
+  <div id="time-wrap"><div id="time-bar-fill"></div></div>
+
+  <div id="message-row">
+    <p id="message">Temukan semua perbedaan antara dua gambar pasar malam ini.</p>
+    <span id="hud-combo"></span>
+  </div>
+
+  <section id="panels">
+    <div class="panel-frame">
+      <canvas id="panel-left" width="600" height="450"></canvas>
+      <span class="panel-tag">Gambar asli</span>
+    </div>
+    <div class="panel-frame">
+      <canvas id="panel-right" width="600" height="450"></canvas>
+      <span class="panel-tag">Gambar ubahan</span>
+    </div>
+    <div id="overlay" hidden>
+      <div class="overlay-card">
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-text"></p>
+        <button id="overlay-btn" type="button">Lanjut</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="controls">
+      <b>Klik</b> perbedaan di gambar mana pun · <b>←↑↓→</b> gerakkan kursor, <b>Enter</b> tandai, <b>Tab</b> ganti gambar ·
+      <b>H</b> petunjuk · <b>P</b> jeda · <b>R</b> ulang · <b>M</b> suara. Klik salah: −50 poin &amp; −5 detik.
+    </p>
+    <button id="btn-hint" type="button">Petunjuk (3)</button>
+    <button id="btn-pause" type="button">Jeda</button>
+    <button id="btn-restart" type="button">Ulang</button>
+    <button id="btn-mute" type="button">Suara: nyala</button>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
